@@ -1,192 +1,370 @@
-# Sistem POS Apotek
+# 🛒 POS MINIMART
+### Sistem Informasi Point of Sale dan Manajemen Persediaan Barang Berbasis Web
 
-Sistem Point of Sale (POS) untuk apotek dengan PHP PDO dan hak akses multi-role.
+POS Minimart merupakan aplikasi berbasis web yang dikembangkan untuk membantu proses pengelolaan operasional minimarket, mulai dari pengelolaan data barang, transaksi penjualan, transaksi pembelian, hingga pemantauan persediaan barang.
 
-## Fitur
+Aplikasi ini dibangun menggunakan PHP, MySQL, HTML, CSS, dan JavaScript dengan sistem pengelolaan database menggunakan PDO (PHP Data Objects).
 
-### 🔐 Sistem Autentikasi
-- Login dengan username dan password
-- 3 level akses: Admin, Kasir, Gudang
-- Session management yang aman
+POS Minimart dirancang untuk memberikan kemudahan bagi pemilik maupun karyawan minimarket dalam menjalankan aktivitas operasional secara lebih terstruktur, efektif, dan efisien.
 
-### 👨‍💼 Admin
-- Dashboard dengan statistik lengkap
-- Manajemen user (CRUD)
-- Manajemen kategori obat
-- Manajemen supplier
-- Laporan penjualan
-- Akses ke semua fitur
+---
 
-### 🛒 Kasir
-- Dashboard dengan statistik penjualan
-- Point of Sale (POS) dengan interface modern
-- Pencarian obat otomatis
-- Perhitungan PPN otomatis
-- Cetak struk transaksi
-- Laporan penjualan
+## 📌 Daftar Isi
 
-### 📦 Gudang
-- Dashboard dengan statistik stok
-- Manajemen data obat (CRUD)
-- Sistem pembelian dari supplier
-- Manajemen stok dengan alert
-- Penyesuaian stok manual
+1. Tentang Project
+2. Tujuan Pengembangan
+3. Fitur Utama Aplikasi
+4. Pengembangan dan Peningkatan Fitur
+5. Hak Akses Pengguna
+6. Teknologi yang Digunakan
+7. Struktur Project
+8. Persyaratan Sistem
+9. Cara Instalasi
+10. Cara Menjalankan Aplikasi
+11. Pengujian Sistem
+12. Pengembangan Selanjutnya
 
-## Instalasi
+---
 
-### 1. Persyaratan Sistem
-- PHP 7.4 atau lebih baru
-- MySQL 5.7 atau lebih baru
-- Web server (Apache/Nginx)
-- PDO MySQL extension
+## 1. 📖 Tentang Project
 
-### 2. Setup Database
-1. Buat database MySQL dengan nama `pos_apotek`
-2. Import file `database/schema.sql` ke database
-3. Konfigurasi koneksi database di `config/database.php`
+POS Minimart adalah sistem Point of Sale (POS) yang digunakan untuk mendukung kegiatan operasional minimarket melalui satu aplikasi terintegrasi.
 
-### 3. Konfigurasi
-Edit file `config/database.php`:
-```php
-private $host = 'localhost';
-private $db_name = 'pos_apotek';
-private $username = 'root';
-private $password = '';
-```
+Sistem ini menyediakan beberapa modul utama yang saling berhubungan, seperti:
 
-### 4. Akses Sistem
-- URL: `http://localhost/pos_apotek/`
-- Otomatis redirect ke halaman login
+- Manajemen data barang.
+- Manajemen transaksi penjualan.
+- Manajemen transaksi pembelian.
+- Pengelolaan persediaan barang.
+- Pemantauan statistik melalui dashboard.
+- Pengaturan hak akses pengguna.
 
-## Akun Default
+Dengan adanya sistem ini, pengelolaan barang dan transaksi dapat dilakukan secara digital sehingga proses pencatatan menjadi lebih terorganisir dan mudah dipantau.
 
-| Username | Password | Role  | Akses |
-|----------|----------|-------|-------|
-| admin    | password | Admin | Semua fitur |
-| kasir1   | password | Kasir | POS dan laporan |
-| gudang1  | password | Gudang| Obat dan stok |
+## 2. 🎯 Tujuan Pengembangan
 
-## Struktur File
+Pengembangan aplikasi POS Minimart memiliki beberapa tujuan, yaitu:
 
-```
-pos_apotek/
+1. Mempermudah proses pencatatan transaksi penjualan dan pembelian.
+2. Membantu pengelolaan data barang agar lebih terstruktur.
+3. Mempermudah pemantauan jumlah persediaan barang.
+4. Mengurangi kesalahan dalam pencatatan data secara manual.
+5. Menyediakan informasi penjualan dan pembelian melalui dashboard.
+6. Membatasi akses pengguna berdasarkan tanggung jawab masing-masing.
+7. Meningkatkan kenyamanan pengguna melalui tampilan antarmuka yang lebih modern.
+
+## 3. ✨ Fitur Utama Aplikasi
+
+### A. Authentication dan Login
+
+Fitur autentikasi digunakan untuk memastikan bahwa hanya pengguna yang memiliki akun yang dapat mengakses aplikasi.
+
+Fitur ini meliputi:
+- Login menggunakan username dan password.
+- Pengelolaan sesi pengguna.
+- Pembatasan akses berdasarkan role.
+- Logout untuk mengakhiri sesi pengguna.
+
+### B. Dashboard
+
+Dashboard merupakan halaman utama yang menampilkan informasi penting mengenai aktivitas minimarket.
+
+Informasi yang ditampilkan meliputi:
+- Total penjualan hari ini.
+- Total transaksi hari ini.
+- Total data barang.
+- Informasi stok minimum.
+- Total penjualan bulanan.
+- Total pembelian bulanan.
+- Aktivitas penjualan terbaru.
+- Aktivitas pembelian terbaru.
+
+### C. Manajemen Data Barang
+
+Fitur ini digunakan untuk mengelola informasi barang yang tersedia di minimarket.
+
+Pengelolaan data meliputi:
+- Menambahkan barang baru.
+- Melihat daftar barang.
+- Mengubah informasi barang.
+- Menghapus data barang.
+- Mengelola kode dan nama barang.
+- Mengelola kategori dan satuan barang.
+- Mengatur harga beli dan harga jual.
+- Mengatur jumlah stok barang.
+- Mengatur batas stok minimum.
+- Menyimpan informasi tanggal kedaluwarsa jika tersedia.
+
+### D. Transaksi Penjualan
+
+Fitur penjualan digunakan untuk mencatat transaksi pembelian pelanggan di minimarket.
+
+Fitur ini membantu proses:
+- Pencatatan transaksi penjualan.
+- Pemilihan barang yang dijual.
+- Penghitungan total transaksi.
+- Penyimpanan data transaksi.
+- Pemantauan riwayat penjualan.
+
+### E. Transaksi Pembelian
+
+Fitur pembelian digunakan untuk mencatat aktivitas pembelian atau penambahan persediaan barang dari pemasok.
+
+Fitur ini meliputi:
+- Pencatatan nomor faktur.
+- Pencatatan data pembelian.
+- Penyimpanan informasi barang yang dibeli.
+- Pencatatan total harga pembelian.
+- Pemantauan riwayat pembelian.
+
+### F. Manajemen Persediaan
+
+Fitur persediaan membantu pengguna memantau kondisi stok barang yang tersedia.
+
+Informasi yang dikelola meliputi:
+- Jumlah stok barang.
+- Batas minimum persediaan.
+- Kondisi stok barang.
+- Informasi barang yang perlu segera dilakukan pengecekan.
+
+## 4. 🚀 Pengembangan dan Peningkatan Fitur
+
+Pada tahap pengembangan, dilakukan beberapa peningkatan terhadap tampilan dan fungsi aplikasi agar lebih nyaman digunakan.
+
+### A. Modernisasi Desain Antarmuka
+
+Tampilan aplikasi diperbarui menggunakan kombinasi warna ungu dan lavender untuk memberikan kesan modern, elegan, dan konsisten.
+
+Peningkatan meliputi:
+- Pembaruan warna utama aplikasi.
+- Penyesuaian tampilan kartu dashboard.
+- Penambahan efek hover.
+- Penggunaan sudut elemen yang lebih halus.
+- Penyesuaian jarak dan tata letak komponen.
+
+### B. Fitur Pencarian Barang
+
+Menambahkan kolom pencarian pada halaman data barang.
+
+Pengguna dapat mencari barang berdasarkan:
+- Kode barang.
+- Nama barang.
+
+Hasil pencarian akan ditampilkan secara langsung sesuai kata kunci yang dimasukkan tanpa harus memuat ulang halaman.
+
+### C. Notifikasi Peringatan Stok Minimum
+
+Menambahkan notifikasi pada dashboard untuk memberikan informasi ketika terdapat barang yang sudah mencapai batas stok minimum.
+
+Fitur ini membantu Admin dan Gudang mengetahui barang yang perlu segera diperiksa atau ditambah persediaannya.
+
+### D. Pembaruan Tampilan Dashboard
+
+Kartu informasi pada dashboard diperbarui agar lebih menarik dan mudah dibaca.
+
+Peningkatan meliputi:
+- Tampilan kartu dengan gradasi warna lembut.
+- Efek bayangan.
+- Efek animasi saat kursor diarahkan ke kartu.
+- Penyesuaian ukuran teks dan ikon.
+- Penggunaan warna ungu sebagai identitas visual aplikasi.
+
+### E. Informasi Tanggal dan Jam Real-Time
+
+Menambahkan tampilan tanggal dan jam pada dashboard.
+
+Informasi diperbarui secara otomatis setiap detik menggunakan JavaScript sehingga pengguna dapat melihat waktu secara langsung ketika menggunakan aplikasi.
+
+### F. Fitur Dark Mode
+
+Menambahkan pilihan mode gelap dan terang pada dashboard.
+
+Fitur ini memungkinkan pengguna mengubah tampilan aplikasi sesuai kenyamanan masing-masing.
+
+### G. Notifikasi Toast
+
+Menambahkan notifikasi berbentuk toast pada proses pengelolaan data barang.
+
+Notifikasi digunakan untuk memberikan informasi mengenai:
+- Keberhasilan penambahan barang.
+- Keberhasilan perubahan data barang.
+- Keberhasilan penghapusan barang.
+- Kegagalan proses pengelolaan data.
+
+Notifikasi ditampilkan sementara dan menghilang secara otomatis sehingga tidak mengganggu aktivitas pengguna.
+
+## 5. 👥 Hak Akses Pengguna
+
+Aplikasi POS Minimart menggunakan sistem multi-role untuk membedakan hak akses berdasarkan tugas dan tanggung jawab pengguna.
+
+| Role | Hak Akses |
+|---|---|
+| Admin | Mengelola dan memantau keseluruhan sistem sesuai hak akses yang tersedia. |
+| Kasir | Mengakses fitur penjualan dan informasi yang berkaitan dengan transaksi. |
+| Gudang | Mengelola data barang, persediaan, dan pembelian. |
+
+Pembagian hak akses bertujuan agar setiap pengguna dapat menjalankan tugasnya sesuai tanggung jawab masing-masing.
+
+## 6. 💻 Teknologi yang Digunakan
+
+| Teknologi | Kegunaan |
+|---|---|
+| PHP | Mengembangkan logika dan proses backend aplikasi. |
+| MySQL | Menyimpan dan mengelola data aplikasi. |
+| PDO | Menghubungkan PHP dengan database. |
+| HTML | Membuat struktur halaman web. |
+| CSS | Mengatur desain dan tampilan aplikasi. |
+| JavaScript | Menambahkan interaksi pada halaman web. |
+| Laragon | Menjalankan server lokal untuk pengembangan. |
+| GitHub | Menyimpan source code dan dokumentasi project. |
+
+## 7. 📂 Struktur Project
+
+Struktur folder utama aplikasi disusun untuk memisahkan konfigurasi, halaman aplikasi, aset, dan proses pengelolaan data.
+
+Contoh struktur direktori:
+
+```text
+pos_minimart/
+│
 ├── assets/
-│   └── css/
-│       └── style.css          # CSS utama
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   └── images/
+│
 ├── config/
-│   ├── config.php             # Konfigurasi umum
-│   └── database.php           # Koneksi database
-├── database/
-│   └── schema.sql             # Database schema
-├── models/
-│   ├── User.php               # Model user
-│   ├── Obat.php               # Model obat
-│   ├── Penjualan.php          # Model penjualan
-│   ├── Pembelian.php          # Model pembelian
-│   ├── KategoriObat.php       # Model kategori
-│   └── Supplier.php           # Model supplier
-├── index.php                  # Halaman utama
-├── login.php                  # Halaman login
-├── logout.php                 # Logout
-├── dashboard.php              # Dashboard
-├── obat.php                   # CRUD obat
-├── penjualan.php              # POS kasir
-├── struk.php                  # Cetak struk
-├── pembelian.php              # Pembelian gudang
-├── stok.php                   # Manajemen stok
-├── laporan_penjualan.php      # Laporan penjualan
-├── kategori.php               # CRUD kategori
-├── supplier.php               # CRUD supplier
-├── users.php                  # CRUD user
-└── unauthorized.php           # Halaman akses ditolak
+│   └── config.php
+│
+├── dashboard.php
+├── barang.php
+├── penjualan.php
+├── pembelian.php
+│
+├── index.php
+├── login.php
+├── logout.php
+│
+├── README.md
+└── ...
 ```
 
-## Fitur Teknis
+Catatan: Struktur di atas merupakan gambaran umum. File dan folder lainnya mengikuti struktur project yang digunakan.
 
-### 🔒 Keamanan
-- Password hashing dengan `password_hash()`
-- Input sanitization dengan `htmlspecialchars()`
-- SQL injection prevention dengan PDO prepared statements
-- Role-based access control
+## 8. ⚙️ Persyaratan Sistem
 
-### 💾 Database
-- Normalized database design
-- Foreign key constraints
-- Auto-generated transaction numbers
-- Audit trail dengan timestamps
+Untuk menjalankan aplikasi, diperlukan:
 
-### 🎨 Interface
-- Responsive design
-- Modern CSS dengan grid dan flexbox
-- Interactive JavaScript untuk POS
-- Print-friendly receipt design
+- Sistem operasi Windows atau sistem operasi lain yang mendukung PHP.
+- Laragon atau web server sejenis.
+- PHP.
+- MySQL.
+- Browser seperti Google Chrome atau Microsoft Edge.
+- Text editor seperti Visual Studio Code.
 
-### 📊 Laporan
-- Filter berdasarkan tanggal
-- Summary statistik
-- Export ke PDF (struk)
-- Real-time dashboard updates
+## 9. 🛠️ Cara Instalasi
 
-## Cara Penggunaan
+Ikuti langkah berikut untuk menjalankan project di komputer lokal.
 
-### 1. Login
-- Buka `http://localhost/pos_apotek/`
-- Gunakan akun default atau yang dibuat admin
+**Langkah 1 — Persiapan Project**
 
-### 2. Kasir - Transaksi Penjualan
-1. Masuk ke menu "Penjualan"
-2. Cari obat dengan mengetik di search box
-3. Klik obat untuk menambah ke keranjang
-4. Atur jumlah dengan tombol +/- atau input manual
-5. Masukkan jumlah bayar
-6. Klik "Proses Transaksi"
-7. Struk akan otomatis dicetak
+- Pastikan Laragon sudah terinstal.
+- Salin folder project `pos_minimart` ke direktori:
 
-### 3. Gudang - Pembelian Obat
-1. Masuk ke menu "Pembelian"
-2. Pilih supplier dan tanggal
-3. Tambah item obat dengan jumlah dan harga
-4. Simpan pembelian
-5. Klik "Terima" untuk update stok
+```text
+C:\laragon\www\
+```
 
-### 4. Admin - Manajemen
-1. Buat user baru di "Manajemen User"
-2. Kelola kategori di "Kategori Obat"
-3. Kelola supplier di "Supplier"
-4. Lihat laporan di "Laporan Penjualan"
+**Langkah 2 — Menjalankan Laragon**
 
-## Troubleshooting
+- Buka aplikasi Laragon.
+- Klik tombol Start All.
+- Pastikan Apache dan MySQL berjalan.
 
-### Database Connection Error
-- Pastikan MySQL service running
-- Check username/password di `config/database.php`
-- Pastikan database `pos_apotek` sudah dibuat
+**Langkah 3 — Membuat Database**
 
-### Permission Denied
-- Pastikan web server memiliki akses read/write ke folder
-- Check file permissions (755 untuk folder, 644 untuk file)
+- Buka browser.
+- Akses `http://localhost/phpmyadmin`.
+- Buat database dengan nama:
 
-### CSS Tidak Load
-- Pastikan path ke `assets/css/style.css` benar
-- Check browser console untuk error
+```text
+pos_minimart
+```
 
-## Pengembangan
+- Import file database SQL yang disertakan dalam project jika tersedia.
 
-### Menambah Fitur Baru
-1. Buat model di folder `models/`
-2. Buat controller/view di root
-3. Update sidebar navigation
-4. Update role permissions di `requireRole()`
+**Langkah 4 — Konfigurasi Database**
 
-### Custom Styling
-- Edit `assets/css/style.css`
-- Gunakan CSS Grid dan Flexbox
-- Responsive design untuk mobile
+Buka file konfigurasi database pada folder `config/config.php`.
 
-## Lisensi
+Pastikan pengaturan koneksi sesuai dengan database lokal:
 
-Project ini dibuat untuk keperluan pembelajaran dan dapat digunakan secara bebas.
+```php
+DB_HOST = localhost
+DB_NAME = pos_minimart
+DB_USER = root
+DB_PASS = 
+```
 
-## Support
+Sesuaikan format penulisan dengan konfigurasi yang digunakan dalam file project.
 
-Untuk pertanyaan atau bug report, silakan buat issue di repository atau hubungi developer.
+**Langkah 5 — Menjalankan Aplikasi**
+
+Buka browser dan akses:
+
+```text
+http://localhost/pos_minimart/
+```
+
+Aplikasi siap dijalankan apabila konfigurasi database dan server sudah benar.
+
+## 10. 🧪 Pengujian Sistem
+
+Pengujian dilakukan untuk memastikan fitur utama aplikasi dapat berjalan sesuai fungsinya.
+
+Beberapa pengujian yang dapat dilakukan:
+
+1. Menguji proses login dan logout.
+2. Menguji hak akses Admin, Kasir, dan Gudang.
+3. Menguji proses penambahan data barang.
+4. Menguji proses perubahan data barang.
+5. Menguji proses penghapusan data barang.
+6. Menguji fitur pencarian barang.
+7. Menguji proses transaksi penjualan.
+8. Menguji proses transaksi pembelian.
+9. Menguji tampilan peringatan stok minimum.
+10. Menguji fitur Dark Mode.
+11. Menguji notifikasi Toast.
+12. Menguji tampilan dashboard dan informasi waktu.
+
+## 11. 🔮 Pengembangan Selanjutnya
+
+Aplikasi POS Minimart masih dapat dikembangkan lebih lanjut untuk meningkatkan fungsi dan kualitas sistem.
+
+Rencana pengembangan berikutnya antara lain:
+
+- Menambahkan grafik visual penjualan dan pembelian.
+- Mengembangkan laporan penjualan berdasarkan periode tertentu.
+- Menambahkan fitur ekspor laporan ke PDF atau Excel.
+- Menambahkan fitur cetak struk transaksi.
+- Mengembangkan pengelolaan data pemasok.
+- Menambahkan notifikasi barang mendekati tanggal kedaluwarsa.
+- Mengembangkan fitur pencadangan database.
+- Meningkatkan keamanan dan validasi data.
+
+## 12. 📌 Penutup
+
+POS Minimart merupakan aplikasi pengelolaan minimarket berbasis web yang dikembangkan untuk membantu proses pencatatan transaksi dan pengelolaan persediaan barang.
+
+Melalui pengembangan fitur dan pembaruan antarmuka, aplikasi diharapkan dapat memberikan pengalaman penggunaan yang lebih mudah, nyaman, dan efisien.
+
+Project ini juga menjadi sarana pembelajaran dalam menerapkan konsep pemrograman web, pengelolaan database MySQL, autentikasi pengguna, pembagian hak akses, serta pengembangan antarmuka aplikasi.
+
+---
+
+**Nama Project:** POS Minimart  
+**Kategori:** Sistem Informasi Berbasis Web  
+**Backend:** PHP  
+**Database:** MySQL  
+**Development Environment:** Laragon  
+**Repository:** GitHub
